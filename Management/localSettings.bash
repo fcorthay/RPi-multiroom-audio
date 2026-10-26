@@ -6,6 +6,10 @@ BACKUP_DIRECTORY="$BASE_DIRECTORY/LocalSettings"
 LOCAL_FILES=(
   'configuration.bash'
   'Management/localSettings.bash'
+  'CamillaDSP/Configuration/Configurations/crossoverNutall.yaml'
+  'CamillaDSP/Configuration/Configurations/passthrough.yaml'
+  'CamillaDSP/Configuration/camilladsp.service'
+  'CamillaDSP/Configuration/camilladsp.service.original'
 )
 INDENT='  '
                                                                   # check action
