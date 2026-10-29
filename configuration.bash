@@ -10,7 +10,7 @@ export MULTIROOM_SNAPCAST_SERVER='Lachesis.local'
 export AMPLIFIER_SOUNDCARD=sndrpihifiberry
 export AUDIO_BIT_NB=32
 export AUDIO_CHANNEL_NB=2
-export AUDIO_RATE=192000
+export AUDIO_RATE=48000
 
 # ALSA loopback channels
 export CAMILLADSP_LOOPBACK_SUBDEVICE='0'
@@ -19,7 +19,7 @@ export ALSA_LOOPBACK_CAPTURE_DEVICE='Loopback,0'
 export ALSA_LOOPBACK_PLAYBACK_DEVICE='Loopback,1'
 
 # CamillaDSP
-export CAMILLA_DIR=`realpath -s ~/Documents/RPi-multiroom-audio/CamillaDSP/`
+export CAMILLA_DIR=`realpath -s $AUDIO_BASE_DIR/CamillaDSP/`
 export CAMILLA_CONFIGURATION_DIR="$CAMILLA_DIR/Configuration"
 export CAMILLA_CONFIGURATION_FILE="$CAMILLA_CONFIGURATION_DIR/camillaconfig.yaml"
 export CAMILLA_CONFIGURATIONS_DIR="$CAMILLA_CONFIGURATION_DIR/Configurations"

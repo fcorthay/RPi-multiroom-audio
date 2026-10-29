@@ -11,13 +11,14 @@ INDENT='  '
 # Command line arguments
 #
                                                                 # default values
+configurationFile=''
 newSource=''
 restart=false
 verbose=false
                                                              # specify arguments
-arguments='rvh'
+arguments='c:rvh'
 declare -A longArguments
-longArguments=(["r"]="restart" ["v"]="verbose")
+longArguments=(["c"]="configuration" ["r"]="restart" ["v"]="verbose")
                                                              # show script usage
 usage() {
   echo "Usage: $(basename "$0") [-v|--verbose] [-r|--restart] server" 1>&2 
@@ -36,6 +37,7 @@ fi
                                                                # parse arguments
 while getopts ${arguments} option; do
   case ${option} in
+    c) configurationFile="$OPTARG" ;;
     r) restart=true ;;
     v) verbose=true ;;
     h) usage ;;
@@ -52,12 +54,13 @@ fi
 # Main script
 #
                                                       # check configuration file
-configurationFile=''
-for fileSpec in "${CONFIGURATION_FILES[@]}" ; do
-  if [ -f $fileSpec ] ; then
-    configurationFile=$fileSpec
-  fi
-done
+if [ ! -f $configurationFile ] ; then
+  for fileSpec in "${CONFIGURATION_FILES[@]}" ; do
+    if [ -f $fileSpec ] ; then
+      configurationFile=$fileSpec
+    fi
+  done
+fi
 if [ -z $configurationFile ] ; then
   echo 'No configuration file found.'
   exit 1
