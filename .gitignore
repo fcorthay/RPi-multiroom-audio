@@ -4,4 +4,4 @@ CamillaDSP/Backend
 CamillaDSP/Configuration
 LoudspeakerTest/Batch
 Crossovers/*.yaml
-LocalSettings
+LocalSettings/

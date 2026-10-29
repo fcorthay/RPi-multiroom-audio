@@ -50,7 +50,8 @@ for processId in ${processList[@]} ; do
     source=`$AUDIO_BASE_DIR/Snapcast/serverSource.bash`
     sink='Ethernet'
   elif [[ $processId == */snapclient ]] ; then
-    source='Ethernet'
+    source=`$AUDIO_BASE_DIR/Snapcast/clientSource.bash`
+    source="Ethernet:${source%.local}"
     sink=`$AUDIO_BASE_DIR/Snapcast/clientSink.bash`
   elif [[ $processId == */camilladsp ]] ; then
     source=`$CAMILLA_DIR/Scripts/camillaSource.bash -c $CAMILLA_CONFIGURATION_FILE`
@@ -89,3 +90,5 @@ for processName in ${KNOWN_PROCESS_NAMES[@]} ; do
     fi
   done
 done
+
+echo
