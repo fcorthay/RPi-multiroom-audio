@@ -1,0 +1,14 @@
+[Unit]
+Description=Bluetooth auto-pairing and auto-trust agent
+After=bluetooth.service
+Requires=bluetooth.service
+
+[Service]
+ExecStart=/usr/bin/python3 /usr/local/bin/bt-autotrust-agent.py
+ExecStartPost=/bin/sleep 2
+ExecStartPost=/usr/bin/bluetoothctl discoverable on
+ExecStartPost=/usr/bin/bluetoothctl pairable on
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
