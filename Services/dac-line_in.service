@@ -1,14 +1,14 @@
 [Unit]
 #Description=HiFiBerry Line-In to Audio-Out stream
-#Description=HiFiBerry Line-In to Snapserver stream
-Description=HiFiBerry Line-In to camillaDSP stream
+Description=HiFiBerry Line-In to Snapserver stream
+#Description=HiFiBerry Line-In to camillaDSP stream
 After=sound.target
 
 [Service]
 Type=simple
 #ExecStart=/usr/bin/alsaloop -C hw:sndrpihifiberry -P dmix:sndrpihifiberry -f S32_LE -r 48000 -t 30000 -c 2
-#ExecStart=/usr/bin/alsaloop -C hw:sndrpihifiberry -P dmix:Loopback,0,1 -f S32_LE -r 48000 -t 30000 -c 2
-ExecStart=/usr/bin/alsaloop -C hw:sndrpihifiberry -P dmix:Loopback,0,0 -f S32_LE -r 48000 -t 30000 -c 2
+ExecStart=/usr/bin/alsaloop -C hw:sndrpihifiberry -P dmix:Loopback,0,1 -f S32_LE -r 48000 -t 30000 -c 2
+#ExecStart=/usr/bin/alsaloop -C hw:sndrpihifiberry -P dmix:Loopback,0,0 -f S32_LE -r 48000 -t 30000 -c 2
 Restart=always
 RestartSec=2
 
