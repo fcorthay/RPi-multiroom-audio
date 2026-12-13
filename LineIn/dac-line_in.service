@@ -1,0 +1,12 @@
+[Unit]
+Description=CamillaDSP line-in to loopback01
+After=sound.target
+
+[Service]
+ExecStart=/opt/camilladsp -p 5007 -a 127.0.0.1 /home/amp/Documents/RPi-multiroom-audio/LineIn/lineIn.yaml
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target
+

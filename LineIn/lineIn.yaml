@@ -1,0 +1,27 @@
+description: Line-in (ADC hat) to loopback01
+devices:
+  samplerate: 48000
+  capture_samplerate: 48000
+  chunksize: 2048
+  queuelimit: 4
+  enable_rate_adjust: true
+  resampler:
+    type: AsyncSinc
+    profile: Balanced
+  silence_threshold: -60
+  silence_timeout: 3
+  capture:
+    type: Alsa
+    device: "hw:sndrpihifiberry"
+    channels: 2
+    format: S32LE
+  playback:
+    type: Alsa
+    device: "loopback01"
+    channels: 2
+    format: S32LE
+
+# No filters, mixers or pipeline: the input is passed through. The Main
+# volume and mute (controllable over the websocket) still apply.
+# If this CamillaDSP version refuses to start without them, add:
+# pipeline: []
