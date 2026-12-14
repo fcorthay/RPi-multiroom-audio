@@ -1,5 +1,5 @@
 [Unit]
-Description=CamillaDSP line-in to loopback01
+Description=CamillaDSP line-in to Loopback
 After=sound.target
 
 [Service]
