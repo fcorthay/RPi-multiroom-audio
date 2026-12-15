@@ -6,6 +6,15 @@
 INDENT='  '
 
 # ------------------------------------------------------------------------------
+# Player
+#
+player=`bluetoothctl transport.list | sed 's/Transport //'`
+if [ -z $player ] ; then
+  echo 'No BT player found.'
+  exit
+fi
+
+# ------------------------------------------------------------------------------
 # Command line arguments
 #
                                                                 # default values
@@ -55,10 +64,13 @@ if [ $verbose = 'true' ] ; then
 fi
 
 if [ $command = 'play' ] ; then
-  bluetoothctl player.play
+  bluetoothctl player.play >/dev/null
 elif [ $command = 'pause' ] ; then
-  bluetoothctl player.pause
-elif [ $command = 'status' ] ; then
-  status=`playerctl status`
-  echo "${INDENT}$status"
+  bluetoothctl player.pause >/dev/null
+elif [ $command = 'status' ] || [ $command = 'state' ] ; then
+  state=`bluetoothctl player.show | grep Status | sed 's/.*: //'`
+  if [ $verbose = 'true' ] ; then
+    echo -n "${INDENT}player is "
+  fi
+  echo $state
 fi

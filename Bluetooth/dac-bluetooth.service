@@ -5,7 +5,7 @@ Requires=bluealsa.service
 
 [Service]
 Type=simple
-ExecStart=/usr/bin/bluealsa-aplay --profile-a2dp -D loopback01
+ExecStart=/usr/bin/bluealsa-aplay --single-audio --profile-a2dp -D loopback01
 Restart=on-failure
 RestartSec=2
 
